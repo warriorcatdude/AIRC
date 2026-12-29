@@ -22,12 +22,16 @@
 		<br>
 		<script>
 
+		// gets querys for server ip
+		const params = new URLSearchParams(location.search);
+		serverIp = params.get('server')
+		
 		// sets the default name to guest
 		let username = "guest"
 		const usernameBox = document.getElementById("usernameBox")
 
 		// connects to the websocket
-		const socket = new WebSocket('wss://pretext-subside-humorous.ngrok-free.dev');
+		const socket = new WebSocket(serverIp);
 
 		// finds the chatbox
 		const chatbox = document.getElementById('chatbox');
