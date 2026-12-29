@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<title>warriorcatdude.org - AIRC</title>
+		<link rel="stylesheet" href="styles.css">
+	</head>
+	<body>
+
+		<h1 class="center-text">welcome to AIRC!!!</h1>
+		
+		<a href="../index.html">
+			<button type="home">home</button>
+		</a>
+
+		<div style="width: 500px; height: 500px; overflow-y: auto; border: 1px solid #fff; padding: 10px; margin: 20px auto;">
+			<p id=chatbox></p>
+			<input type="text" id="userInput" placeholder="yapper's box">
+			<button onclick="grabText()">send</button>
+			<input type="text" id="usernameBox" placeholder="yapper's name">
+		</div>
+		<br>
+		<script>
+
+		// sets the default name to guest
+		let username = "guest"
+		const usernameBox = document.getElementById("usernameBox")
+
+		// connects to the websocket
+		const socket = new WebSocket('wss://pretext-subside-humorous.ngrok-free.dev');
+
+		// finds the chatbox
+		const chatbox = document.getElementById('chatbox');
+
+		// sends stuff
+		socket.addEventListener('message', (event) => {
+		  chatbox.innerHTML += "<br>" + event.data;
+		});
+
+		// handles errors
+		socket.addEventListener('error', (error) => {
+		  console.error('WebSocket error:', error);
+		  chatbox.innerHTML = 'server down 3:<br>try refreshing?'
+		});
+
+		// enter handling
+		userInput.addEventListener('keydown', function(event) {                                                                                                                   
+		  if (event.key === 'Enter') {                                                                                                                                          
+		    grabText();                                                                                                                                               
+		  };                                                                                                                                                                     
+		});
+
+		// sends chatbox content.
+		function grabText() {
+		  let text = document.getElementById("userInput").value;
+		  
+		  if (text.length >= 2) {
+		  	socket.send(`${usernameBox.value} | ${text}`);
+		  	
+		  } else {
+		  	chatbox.innerHTML += '<br>server | no way that is a choherent sentence vro'
+		  };
+		  
+		  userInput.value = "";
+		}
+		
+		</script>
+		
+	</body>
+
+</html>
